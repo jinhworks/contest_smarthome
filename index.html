@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리집 AI시점 : 놓치고 있던 찰나의 기록 | AI도어캠·AI홈카메라 영상 공모전</title>
+  <meta name="description" content="도어캠만 있어도, 홈카메라만 있어도 OK! 기기에 찍힌 재미있는 순간을 응모해 보세요." />
+  <style>
+    :root {
+      --primary: #1428a0;
+      --primary-light: #2563eb;
+      --accent: #eff4ff;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #18181b;
+      --text-sub: #52525b;
+      --text-muted: #71717a;
+      --border: #e4e4e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(145deg, #0f1f7a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 24px 32px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(20, 40, 160, 0.18);
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.35;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .hook {
+      display: inline-block;
+      background: #fde047;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+      word-break: keep-all;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active {
+      transform: scale(0.98);
+    }
+
+    /* Card Common */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin: 0 0 16px;
+      word-break: keep-all;
+    }
+
+    /* Examples */
+    .example-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .example-list li {
+      background: var(--accent);
+      color: #1e3a8a;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Schedule & Prizes */
+    .schedule-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .prize-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .prize-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .prize-rank {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .prize-reward {
+      font-weight: 700;
+      color: var(--primary-light);
+      text-align: right;
+    }
+
+    /* Apply Box */
+    .email-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .template-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      color: #334155;
+      white-space: pre-line;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: #0f1f7a;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-secondary {
+      padding: 12px 10px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .info-callout {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* Notice Section */
+    .notice-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .notice-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .notice-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .notice-list li {
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .confirm-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .confirm-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 24, 27, 0.92);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">AI도어캠 · AI홈카메라 영상 공모전</div>
+      <h1>우리집 AI시점 :<br />놓치고 있던 찰나의 기록</h1>
+      <div class="hook">새벽 2시, AI가 움직임을 감지했다?!</div>
+      <p class="hero-desc">
+        도어캠만 있어도, 홈카메라만 있어도 OK!<br />
+        기기에 찍힌 재미있는 순간을 응모해 보세요
+      </p>
+      <a href="#apply" class="hero-cta">영상 응모하러 가기 ↓</a>
+    </header>
+
+    <!-- Story Examples -->
+    <section class="card">
+      <h2 class="section-title">거창한 스토리가 아니어도 괜찮아요</h2>
+      <p class="section-sub">가벼운 일상 영상 모두 출품 가능!</p>
+      <ul class="example-list">
+        <li><span>🐶</span><span>퇴근길, 나를 기다리는 강아지 뒷모습</span></li>
+        <li><span>🍜</span><span>야식 몰래 반입하다 딱 걸린 순간!</span></li>
+        <li><span>🥘</span><span>엄마의 현관 앞 반찬 배달</span></li>
+      </ul>
+    </section>
+
+    <!-- Schedule & Prizes -->
+    <section class="card">
+      <h2 class="section-title">일정 및 시상 내역</h2>
+      <div class="schedule-box">일정 : 12/15(화) ~ 1/12(화)</div>
+      <div class="prize-list">
+        <div class="prize-item">
+          <span class="prize-rank">🥇 1등 (1명)</span>
+          <span class="prize-reward">백화점 상품권 20만원</span>
+        </div>
+        <div class="prize-item">
+          <span class="prize-rank">🥈 2등 (3명)</span>
+          <span class="prize-reward">백화점 상품권 10만원</span>
+        </div>
+        <div class="prize-item">
+          <span class="prize-rank">🎁 특별상 (10명)</span>
+          <span class="prize-reward">배달의민족 3만원권</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apply Section -->
+    <section id="apply" class="card">
+      <h2 class="section-title">응모 방법</h2>
+      <p class="section-sub">원본 영상을 첨부해 아래 메일로 보내면 끝!</p>
+      <div class="email-pill">marketing.s1@samsung.com</div>
+
+      <div class="template-box" id="templatePreview">[응모 메일 작성 양식]
+- 성명 : 
+- 연락처(휴대전화) : 
+- 사용 기기 : (AI도어캠 / AI홈카메라 중 선택)
+- 영상 설명(선택) : 
+
+본인은 공모 안내문의 응모 유의사항 및 개인정보 수집·이용 안내를 확인하였으며, 응모 영상이 본인 또는 본인 가족이 직접 촬영한 것임을 확인합니다.</div>
+
+      <button type="button" id="applyBtn" class="btn-primary">응모하기 (메일 쓰기)</button>
+
+      <div class="btn-row">
+        <button type="button" id="copyEmailBtn" class="btn-secondary">메일 주소 복사</button>
+        <button type="button" id="copyTemplateBtn" class="btn-secondary">응모 양식 복사</button>
+      </div>
+
+      <div class="info-callout">
+        ⓘ 심사 시 유관 부서, 대행사 외 사내외 비공개 원칙을 준수하며,
+        수상작 2차 활용 전 당사자 확인, 얼굴 및 배경은 블러 처리됩니다.
+      </div>
+    </section>
+
+    <!-- Notice Section -->
+    <section class="notice-card">
+      <h2 class="notice-title">응모 유의사항 및 개인정보 수집·이용 안내</h2>
+      <ol class="notice-list">
+        <li>수집 항목: 성명, 연락처(휴대전화번호·이메일 주소), 응모 영상(영상에 포함된 얼굴·신체·음성 등)</li>
+        <li>수집 목적: 응모작 심사, 선정 결과 안내 및 선정자 연락</li>
+        <li>보유 기간: 선정되지 않은 응모작과 개인정보는 공모 종료일로부터 1개월 이내에 파기합니다. 선정작은 별도 동의서에서 정한 기간 동안 보유합니다.</li>
+        <li>선정된 영상은 선정자로부터 「영상 콘텐츠 활용 동의서」를 받은 후에만 활용하며, 동의하지 않으시면 활용하지 않습니다.</li>
+        <li>응모자 본인 또는 가족이 에스원 AI도어캠·AI홈카메라로 직접 촬영한 영상만 응모할 수 있습니다. 다른 사람의 영상을 무단으로 응모한 경우 선정이 취소됩니다.</li>
+        <li>영상에 나오는 응모자 가족 외의 인물, 차량번호, 주소 등 특정인을 알아볼 수 있는 정보는 알아볼 수 없도록 처리하며, 사람 사이의 대화 음성은 제거하고 활용합니다.</li>
+        <li>만 14세 미만 아동은 법정대리인이 대신 응모해 주시기 바랍니다.</li>
+        <li>(임직원 응모 시) 응모는 자율이며, 응모하지 않거나 동의를 철회하더라도 인사상 불이익은 없습니다. 임직원 응모 영상은 게시 시 '에스원 임직원 촬영 영상'으로 표시됩니다.</li>
+      </ol>
+      <div class="confirm-box">
+        <strong>※ 응모 메일 본문 확인 문구</strong>
+        본인은 공모 안내문의 응모 유의사항 및 개인정보 수집·이용 안내를 확인하였으며, 응모 영상이 본인 또는 본인 가족이 직접 촬영한 것임을 확인합니다.
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const emailAddress = "marketing.s1@samsung.com";
+    const mailSubject = "[AI도어캠·AI홈카메라 영상 공모전] 우리집 AI시점 응모합니다";
+    const mailBody =
+`[응모 메일 작성 양식]
+- 성명 : 
+- 연락처(휴대전화) : 
+- 사용 기기 : (AI도어캠 / AI홈카메라 중 선택)
+- 영상 설명(선택) : 
+
+본인은 공모 안내문의 응모 유의사항 및 개인정보 수집·이용 안내를 확인하였으며, 응모 영상이 본인 또는 본인 가족이 직접 촬영한 것임을 확인합니다.`;
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        if (document.execCommand("copy")) {
+          showToast(successMsg);
+        } else {
+          prompt("아래 내용을 복사해 주세요:", text);
+        }
+      } catch (err) {
+        prompt("아래 내용을 복사해 주세요:", text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    document.getElementById("applyBtn").addEventListener("click", function () {
+      const mailtoUrl =
+        "mailto:" + emailAddress +
+        "?subject=" + encodeURIComponent(mailSubject) +
+        "&body=" + encodeURIComponent(mailBody);
+      window.location.href = mailtoUrl;
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", function () {
+      copyText(emailAddress, "메일 주소가 복사되었습니다.");
+    });
+
+    document.getElementById("copyTemplateBtn").addEventListener("click", function () {
+      copyText(mailBody, "응모 양식이 복사되었습니다.");
+    });
+  </script>
+</body>
+</html>
