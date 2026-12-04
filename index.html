@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta property="og:title" content="🔍내가 지키는 것 간편 응모하고 커피 쿠폰 받아요!">
+  <meta property="og:description" content="49주년 기념 490명에게 커피 쿠폰이!">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jinhworks/event_49th/main/event-og.png">
+  <meta property="og:url" content="https://jinhworks.github.io/event_49th/">
+  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔍내가 지키는 것 간편 응모하고 커피 쿠폰 받아요!</title>
+  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VX52SRNGG7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    // [중요] 페이지가 이동해도 백그라운드 전송이 끊기지 않도록 beacon 방식으로 설정
+    gtag('config', 'G-VX52SRNGG7', {
+      'transport_type': 'beacon'
+    });
+  </script>
+  <!-- End Google Analytics -->
+</head>
+<body style="text-align: center; padding-top: 50px; font-family: sans-serif;">
+  <h3>이벤트 페이지로 이동 중입니다...</h3>
+  <p>잠시만 기다려 주세요.</p>
+
+  <script>
+    const allParams = window.location.search;
+    const redirectUrl = 'https://naver.me/GdTcmqJr' + allParams;
+
+    // 모바일 네트워크 지연을 고려해 2.5초~3초 확보
+    setTimeout(function() {
+      window.location.replace(redirectUrl); // href 대신 replace 사용 (뒤로가기 루프 방지)
+    }, 2500);
+  </script>
+</body>
+</html>
