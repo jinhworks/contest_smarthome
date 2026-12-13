@@ -2,6 +2,8 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <!-- [수정 1] 외부 사이트(github.io) 리퍼러 차단으로 인한 "잘못된 접근" 방지 -->
+  <meta name="referrer" content="no-referrer">
   <meta property="og:title" content="🔍AI도어캠·홈카메라 영상 공모전!">
   <meta property="og:description" content="최대 20만원에 도전하세요!">
   <meta property="og:image" content="https://raw.githubusercontent.com/jinhworks/contest_smarthome/main/contest-og.png">
@@ -17,7 +19,6 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
-    // [중요] 페이지가 이동해도 백그라운드 전송이 끊기지 않도록 beacon 방식으로 설정
     gtag('config', 'G-N8P8C1768R', {
       'transport_type': 'beacon'
     });
@@ -27,14 +28,17 @@
 <body style="text-align: center; padding-top: 50px; font-family: sans-serif;">
   <h3>공모전 페이지로 이동 중입니다...</h3>
   <p>잠시만 기다려 주세요.</p>
+  <p style="margin-top: 20px; font-size: 14px; color: #666;">
+    자동으로 이동하지 않으면 <a href="https://s1directmall.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113/">여기</a>를 눌러주세요.
+  </p>
 
   <script>
-    const allParams = window.location.search;
-    const redirectUrl = 'https://s1directmall.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113/' + allParams;
+    // [수정 2] 카페24 /article/.../ 쉬운 주소 뒤에 ?파라미터가 붙으면 "잘못된 접근"이 날 수 있어 allParams 제거
+    // (현재 페이지의 GA4는 이동 전 이미 UTM을 수집하므로, 최종 이동 URL에 안 붙여도 GA4 집계에는 문제없음)
+    const redirectUrl = 'https://s1directmall.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113/';
 
-    // 모바일 네트워크 지연을 고려해 2.5초~3초 확보
     setTimeout(function() {
-      window.location.replace(redirectUrl); // href 대신 replace 사용 (뒤로가기 루프 방지)
+      window.location.replace(redirectUrl);
     }, 2500);
   </script>
 </body>
