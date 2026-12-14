@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영상 응모하기</title>
+<script data-goatcounter="https://jinhworks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8P8C1768R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N8P8C1768R', {
+    'transport_type': 'beacon'
+  });
+</script>
+<!-- End Google Analytics -->
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#f4f6fb;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#18181b;}
+  .wrap{max-width:440px;margin:0 auto;min-height:100vh;background:#f4f6fb;padding-bottom:36px;}
+  .hero{background-color:#0b3fae;background:#0b3fae;color:#ffffff;padding:32px 24px 24px;text-align:center;}
+  .hero .badge{display:inline-block;background:#ffffff;color:#0b3fae;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
+  .hero h1{margin:0 0 10px 0;font-size:21px;font-weight:900;line-height:1.4;}
+  .hero p{margin:0;font-size:13.5px;color:#dbe8ff;line-height:1.6;}
+
+  .infocard{
+    margin:-16px 20px 0;position:relative;z-index:2;
+    background:#ffffff;border-radius:16px;box-shadow:0 4px 16px rgba(11,63,174,0.12);
+    padding:16px 18px;display:flex;
+  }
+  .infocard .col{flex:1 1 0;text-align:center;}
+  .infocard .col + .col{border-left:1px solid #eef0f3;}
+  .infocard .label{font-size:11.5px;color:#9a9aa2;font-weight:600;margin-bottom:4px;}
+  .infocard .value{font-size:14px;color:#0b3fae;font-weight:800;}
+
+  .section{padding:26px 20px 0;}
+  .label-sm{font-size:13px;font-weight:700;color:#52525b;margin:0 0 10px 2px;}
+
+  .btn-primary{
+    display:flex;align-items:center;gap:14px;
+    width:100%;border:none;border-radius:16px;
+    background:#0b3fae;background-color:#0b3fae;
+    padding:18px 20px;margin-bottom:10px;color:#ffffff;
+    text-decoration:none;box-shadow:0 4px 14px rgba(11,63,174,0.25);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary:active{background:#092f85;}
+  .btn-primary .ic{
+    flex:0 0 auto;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,0.18);
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+  }
+  .btn-primary .tx{flex:1 1 auto;}
+  .btn-primary .tx b{display:block;font-size:16.5px;font-weight:800;}
+  .btn-primary .tx small{display:block;font-size:12.5px;font-weight:500;color:#dbe8ff;margin-top:2px;}
+  .btn-primary .arrow{font-size:20px;color:#ffffff;opacity:.8;}
+
+  .maintitle{font-size:17px;font-weight:800;color:#18181b;margin:0 0 6px 2px;}
+  .subtitle{font-size:13px;color:#71717a;margin:0 0 16px 2px;line-height:1.6;}
+
+  .divider{
+    display:flex;align-items:center;gap:10px;margin:22px 0 14px;
+    font-size:12.5px;color:#9a9aa2;font-weight:600;
+  }
+  .divider::before,.divider::after{content:"";flex:1 1 auto;height:1px;background:#e4e4e7;}
+
+  .altbox{
+    background:#ffffff;border:1px solid #e4e4e7;border-radius:16px;padding:18px;
+    box-shadow:0 4px 16px rgba(11,63,174,0.08);
+  }
+  .altbox .ttl{font-size:14px;font-weight:700;color:#3f3f46;margin-bottom:12px;line-height:1.5;}
+
+  .addrbox{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#f4f6fb;border:1px solid #e4e4e7;border-radius:12px;padding:12px 14px;margin-bottom:10px;
+    font-size:13px;font-weight:700;color:#0b3fae;white-space:nowrap;overflow-x:auto;
+  }
+  .chip{
+    flex:0 0 auto;border:1px solid #e4e4e7;background:#ffffff;color:#3f3f46;font-size:12.5px;font-weight:700;
+    padding:8px 14px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .chip:active{background:#f4f6fb;}
+  .tpl{
+    text-align:left;white-space:pre-wrap;font-size:12px;line-height:1.7;color:#3f3f46;
+    background:#f4f6fb;border-radius:10px;padding:12px 14px;margin-bottom:10px;
+  }
+  .copyall{width:100%;text-align:center;}
+
+  .quicklabel{font-size:12px;color:#9a9aa2;font-weight:600;margin:14px 0 8px;text-align:center;}
+  .quickrow{display:flex;gap:8px;}
+  .quickbtn{
+    flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:#f4f6fb;border:1px solid #e4e4e7;border-radius:10px;padding:10px 6px;
+    text-decoration:none;color:#3f3f46;font-size:12.5px;font-weight:700;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .quickbtn:active{background:#e4e4e7;}
+  .quickbtn .dot{
+    width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;font-weight:900;color:#ffffff;flex:0 0 auto;
+  }
+  .dot-gmail{background:#ea4335;}
+  .dot-naver{background:#03c75a;}
+  .dot-daum{background:#3b1ec6;}
+  .dot-mailto{background:#71717a;}
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    background:#18181b;color:#ffffff;font-size:13.5px;font-weight:600;
+    padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;max-width:88%;text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">사내 AI도어캠 · AI홈카메라 영상 공모전</div>
+    <h1>우리집 AI시점 :<br>놓치고 있던 찰나의 기록</h1>
+    <p>도어캠·홈카메라 속 재미있는 순간을 응모해 보세요</p>
+  </div>
+
+  <div class="infocard">
+    <div class="col"><div class="label">응모 기간</div><div class="value">12/15 ~ 1/12</div></div>
+    <div class="col"><div class="label">1등 상품</div><div class="value">스타벅스 20만원</div></div>
+  </div>
+
+  <div class="section">
+
+    <a id="btn-mailto" class="btn-primary" href="#">
+      <span class="ic">✉️</span>
+      <span class="tx"><b>메일 작성하기</b><small>받는 사람·제목·내용 자동 입력</small></span>
+      <span class="arrow">›</span>
+    </a>
+
+    <div class="divider">메일 앱이 안 열리시나요?</div>
+
+    <div class="altbox">
+      <div class="quicklabel">메일 서비스 바로가기</div>
+      <div class="quickrow">
+        <a id="btn-gmail" class="quickbtn" href="#" target="_blank" rel="noopener"><span class="dot dot-gmail">G</span>Gmail</a>
+        <a id="btn-naver" class="quickbtn" href="#"><span class="dot dot-naver">N</span>네이버메일</a>
+        <a id="btn-daum" class="quickbtn" href="#"><span class="dot dot-daum">D</span>다음메일</a>
+      </div>
+
+      <div class="ttl" style="margin-top:14px;">위에서 접속한 메일 앱에 아래 내용을 복사해 붙여넣어 주세요</div>
+      <div class="addrbox">
+        <span id="addrText">marketing.s1@samsung.com</span>
+        <button class="chip" onclick="copyText(toAddr, '이메일 주소가 복사됐어요')">주소 복사</button>
+      </div>
+      <div class="tpl" id="tplBody"></div>
+      <button class="chip copyall" onclick="copyText(fullTemplate, '전체 내용이 복사됐어요')">전체 내용 복사</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var toAddr = "marketing.s1@samsung.com";
+  var subject = "(사내) [우리 집 AI 시점] 응모_(성함)";
+  var body = "- 성함 :\n- 기기 종류(도어캠/홈카메라) :\n  * 도어캠은 상, 하 영상 2개 첨부\n- 연락처 :\n- 한줄사연 :\n- 스마트싱스 앱 내 기기 스크린샷을 첨부하였나요? :\n- 아래 문구를 동일하게 작성해 주세요 :\n  [본인은 공모 안내문의 응모 유의사항 및 개인정보 수집·이용 안내를 확인하였으며, 응모 영상이 본인 또는 본인 가족이 직접 촬영한 것임을 확인합니다]";
+
+  var fullTemplate = "받는 사람: " + toAddr + "\n제목: " + subject + "\n\n" + body;
+  document.getElementById('tplBody').textContent = fullTemplate;
+
+  var mailtoUrl = "mailto:" + encodeURIComponent(toAddr).replace(/%40/g,'@') + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  document.getElementById('btn-mailto').href = mailtoUrl;
+
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  function androidAppLink(pkg, webUrl){
+    if(!isAndroid) return webUrl;
+    var noScheme = webUrl.replace(/^https?:\/\//, '');
+    return "intent://" + noScheme + "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+  }
+  document.getElementById('btn-naver').href = androidAppLink('com.nhn.android.mail', 'https://mail.naver.com/');
+  document.getElementById('btn-daum').href = androidAppLink('net.daum.android.mail', 'https://mail.daum.net/');
+
+  var gmailWebUrl = "https://mail.google.com/mail/u/0/";
+  if (isAndroid) {
+    // 안드로이드: mailto는 App Links 설정과 무관하게 메일 앱 인텐트로 바로 처리됨.
+    document.getElementById('btn-gmail').href = mailtoUrl;
+  } else {
+    // iOS: googlegmail:// 스킴으로 먼저 시도하고, 짧은 시간 안에 포커스를 잃지 않으면
+    // (=앱이 안 열렸으면) 웹 Gmail로 폴백.
+    var gmailAppUrl = "googlegmail:///co?to=" + encodeURIComponent(toAddr) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.getElementById('btn-gmail').href = gmailWebUrl;
+    document.getElementById('btn-gmail').addEventListener('click', function(e){
+      e.preventDefault();
+      var fallbackTimer = setTimeout(function(){
+        window.location.href = gmailWebUrl;
+      }, 1200);
+      function cancelFallback(){
+        clearTimeout(fallbackTimer);
+        window.removeEventListener('blur', cancelFallback);
+        document.removeEventListener('visibilitychange', onVis);
+      }
+      function onVis(){ if(document.hidden) cancelFallback(); }
+      window.addEventListener('blur', cancelFallback);
+      document.addEventListener('visibilitychange', onVis);
+      window.location.href = gmailAppUrl;
+    });
+  }
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  function copyText(text, msg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(msg); }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+</script>
+</body>
+</html>
